@@ -1,0 +1,116 @@
+
+.navbar {
+      background:#1c4e78;
+      animation: fadeIn 1s ease;
+    }
+
+    .navbar-brand {
+      color: white !important;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    .nav-link {
+      color: #e0e7ff !important;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body {
+      background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 10px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 20px 24px;
+    }
+
+    h1 {
+      color: #1c4e78;;
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bg-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .bgImg {
+      width: 70px;
+      height: 50px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      object-fit: cover;
+    }
+
+    .selectedImg {
+      border: 2px solid #1c4e78;;
+    }
+
+    #posts .card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    #posts .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card-body {
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      padding: 20px;
+    }
+
+    .btn {
+        background:#1c4e78;;
+      border-radius: 6px;
+      
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .bgImg {
+        width: 60px;
+        height: 45px;
+      }
+    }
+  

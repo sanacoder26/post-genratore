@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Generator</title>
+<!-- cdn link -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+
+  <!--Animated Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#"> Post Generator</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" target="_blank">GIFs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
+    <h1>📝 Create a New Post</h1>
+    <div class="mb-3">
+      <input type="text" id="title" class="form-control" placeholder="Enter title" />
+    </div>
+    <div class="mb-3">
+      <textarea id="description" class="form-control" rows="3" placeholder="Write your post..."></textarea>
+    </div>
+
+    <h6 class="text-center text-muted mb-2">Select Background</h6>
+    <div class="bg-options">
+      <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2023/07/24/11/11/11-11-55-551_512.gif" />
+      <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2022/11/01/10/43/10-43-06-568_512.gif" />
+      <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2023/08/23/11/21/11-21-25-111_512.gif" />
+      <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2022/12/09/02/46/02-46-11-145_512.gif" />
+    <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2023/05/12/10/21/10-21-51-812_512.gif" />
+    <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2023/01/24/23/59/23-59-18-238_512.gif" />
+    <img onclick="selectImg(this.src)" class="bgImg" src="https://cdn.pixabay.com/animation/2023/02/06/00/46/00-46-07-401_512.gif" />
+    
+    </div>
+
+    <div class="text-center mb-4">
+      <button onclick="post()" class="btn btn-primary px-4">Post</button>
+    </div>
+
+    <h4 class="text-center mb-3">All Posts</h4>
+    <div id="posts"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+ 
