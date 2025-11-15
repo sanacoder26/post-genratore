@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up page</title>
+
+<style>
+/* your CSS unchanged */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color:#4088dacc;
+      transition:1s ease;
+    }
+
+    .container {
+      position: relative;
+      width: 850px;
+      height: 500px;
+      background-color:white;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      transition: 0.8s ease;
+    }
+
+    .form-box {
+      width: 50%;
+      padding: 60px 40px;
+      transition: 0.6s ease;
+    }
+
+    .form-box h2 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px 10px;
+      font-size: 15px;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-box label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #aaa;
+      font-size: 14px;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .input-box input:focus,
+    .input-box input:valid {
+      border-bottom: 2px solid #4a90e2;
+    }
+
+    .input-box input:focus + label,
+    .input-box input:valid + label {
+      top: -10px;
+      font-size: 12px;
+      color: #4a90e2;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4088dacc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #357abd;
+      transform: translateY(-2px);
+    }
+
+    .panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background-image: url('https://cdn.pixabay.com/animation/2022/12/05/10/47/10-47-58-930_512.gif');
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      transition: 0.8s ease;
+    }
+
+    .signup-box {
+      position: absolute;
+      top: 0;
+      right: -50%;
+      width: 50%;
+      height: 100%;
+      padding: 60px 40px;
+      background: #fff;
+      transition: 0.8s ease;
+    }
+
+    .container.active .login-box {
+      transform: translateX(-100%);
+    }
+
+    .container.active .signup-box {
+      right: 0;
+    }
+
+    .container.active .panel {
+      right: 50%;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div class="form-box login-box">
+      <form id="login-form">
+        <h2>Login</h2>
+
+        <div class="input-box">
+          <input id="login-email" type="email" required />
+          <label>Email</label>
+        </div>
+
+        <div class="input-box">
+          <input id="login-password" type="password" required />
+          <label>Password</label>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p>Don’t have an account? <a href="#" onclick="toggleForm()">Sign Up</a></p>
+      </form>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="form-box signup-box">
+      <form id="signup-form">
+        <h2>Sign Up</h2>
+
+        <div class="input-box">
+          <input id="signup-username" type="text" required />
+          <label>Username</label>
+        </div>
+
+        <div class="input-box">
+          <input id="signup-email" type="email" required />
+          <label>Email</label>
+        </div>
+
+        <div class="input-box">
+          <input id="signup-password" type="password" required />
+          <label>Password</label>
+        </div>
+
+        <button type="submit">Create Account</button>
+
+        <p>Already have an account? <a href="#" onclick="toggleForm()">Login</a></p>
+        <a href="index.html">Back to home</a>
+      </form>
+    </div>
+    
+
+    <div class="panel"></div>
+  </div>
+
+<script>
+  function toggleForm() {
+    document.querySelector('.container').classList.toggle('active');
+  }
+
+  // SIGNUP → save user
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let user = {
+      username: document.getElementById("signup-username").value,
+      email: document.getElementById("signup-email").value,
+      password: document.getElementById("signup-password").value,
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Account created!");
+
+    window.location.href = "post.html"; // your post generator page
+  });
+
+  // LOGIN → check user
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let saved = JSON.parse(localStorage.getItem("user"));
+
+    let email = document.getElementById("login-email").value;
+    let pass = document.getElementById("login-password").value;
+
+    if (!saved || saved.email !== email || saved.password !== pass) {
+      alert("Incorrect email or password");
+      return;
+    }
+
+    alert("Login successful");
+    window.location.href = "post.html"; // redirect after login
+  });
+</script>
+
+</body>
+</html>
